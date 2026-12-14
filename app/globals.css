@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #2b2d8e;
+  --color-navy-dark: #1f2170;
+  --color-brand: #117a5a;
+  --color-brand-dark: #0c5f46;
+  --color-mint: #e8f8f2;
+  --color-ink: #1f2937;
+  --color-muted: #4b5563;
+  --color-line: #e5e7eb;
+  --font-sans: var(--font-inter), "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+
+/* Body text: 16px on mobile, 17px on desktop. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* In the base layer so utility classes like text-white can override it. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--color-navy);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Leave room for the mobile bottom action bar. */
+.has-action-bar {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .has-action-bar {
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

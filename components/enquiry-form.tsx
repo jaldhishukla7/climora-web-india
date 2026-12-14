@@ -79,8 +79,8 @@ function initialProduct(slug: string | null): string {
 }
 
 const inputBase =
-  "mt-1.5 block w-full min-h-12 rounded-lg border bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-gray-500 focus:border-navy"
-const labelBase = "block font-semibold text-ink"
+  "mt-1.5 block w-full min-h-11 rounded-xl border bg-white px-3.5 py-2 text-sm sm:text-base text-ink placeholder:text-gray-400 transition-all duration-200 focus:border-navy focus:ring-4 focus:ring-navy/10 focus:outline-none dark:bg-[#0e1429] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/15"
+const labelBase = "block text-sm font-semibold text-ink dark:text-slate-200"
 
 function Req() {
   return (
@@ -176,7 +176,10 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
   const err = (k: FieldKey) => errors[k]
   const describedBy = (k: FieldKey, hint?: string) =>
     [hint, errors[k] ? `${k}-error` : undefined].filter(Boolean).join(" ") || undefined
-  const border = (k: FieldKey) => (errors[k] ? "border-red-700" : "border-gray-400")
+  const border = (k: FieldKey) =>
+    errors[k]
+      ? "border-red-700 ring-2 ring-red-700/15 dark:border-red-400"
+      : "border-slate-300 hover:border-slate-400 dark:border-white/15 dark:hover:border-white/30"
 
   return (
     <form
@@ -197,8 +200,8 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
         </label>
       </p>
 
-      <p className="text-sm text-muted">
-        Fields marked <span className="text-red-700">*</span> are required.
+      <p className="text-xs text-muted dark:text-slate-400">
+        Fields marked <span className="text-red-700 dark:text-red-400">*</span> are required.
       </p>
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -232,7 +235,7 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
             autoComplete="organization"
             value={values.company}
             onChange={update}
-            className={`${inputBase} border-gray-400`}
+            className={`${inputBase} border-slate-300 dark:border-white/15`}
           />
         </div>
 
@@ -242,7 +245,7 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
           </label>
           <div className="flex">
             <span
-              className="mt-1.5 inline-flex min-h-12 items-center rounded-l-lg border border-r-0 border-gray-400 bg-gray-100 px-3 font-semibold text-ink"
+              className="mt-1.5 inline-flex min-h-11 items-center rounded-l-xl border border-r-0 border-slate-300 bg-slate-50 px-3.5 text-sm font-semibold text-navy dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
               aria-hidden="true"
             >
               +91
@@ -263,7 +266,7 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
               className={`${inputBase} rounded-l-none ${border("mobile")}`}
             />
           </div>
-          <p id="mobile-hint" className="mt-1 text-sm text-muted">
+          <p id="mobile-hint" className="mt-1 text-xs text-muted dark:text-slate-400">
             10-digit Indian mobile number (+91).
           </p>
           <FieldError id="mobile-error" message={err("mobile")} />
@@ -405,7 +408,7 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
               name="airflowUnit"
               value={values.airflowUnit}
               onChange={update}
-              className={`${inputBase} mt-0 border-gray-400`}
+              className={`${inputBase} mt-0 border-slate-300 dark:border-white/15`}
             >
               <option value="m³/h">m³/h</option>
               <option value="CFM">CFM</option>
@@ -426,7 +429,7 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
           placeholder="Size, quantity, site details or any question"
           value={values.message}
           onChange={update}
-          className={`${inputBase} border-gray-400`}
+          className={`${inputBase} border-slate-300 dark:border-white/15`}
         />
       </div>
 
@@ -443,11 +446,11 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
             aria-describedby={describedBy("consent")}
             className="mt-1 h-6 w-6 shrink-0 accent-brand"
           />
-          <label htmlFor="f-consent" className="text-ink">
+          <label htmlFor="f-consent" className="text-sm text-ink dark:text-slate-200">
             I agree that Climora may contact me about this enquiry.<Req />{" "}
-            <span className="text-sm text-muted">
+            <span className="text-xs text-muted dark:text-slate-400">
               See our{" "}
-              <Link href="/privacy" className="font-semibold text-brand underline">
+              <Link href="/privacy" className="font-semibold text-brand underline dark:text-emerald-400">
                 privacy notice
               </Link>{" "}
               (DPDP Act, 2023).
@@ -485,7 +488,7 @@ export function EnquiryFormFields({ initialProductSlug = "" }: { initialProductS
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 text-lg font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm sm:text-base font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {status === "sending" ? (
           <>

@@ -49,14 +49,30 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#2B2D8E",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#2B2D8E" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1021" },
+  ],
+  colorScheme: "light dark",
 }
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem("theme");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (saved === "dark" || (!saved && prefersDark)) {
+      document.documentElement.classList.add("dark");
+    }
+  } catch (e) {}
+})();
+`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={inter.variable}>
-      <body className="has-action-bar antialiased">
+    <html lang="en-IN" className={inter.variable} suppressHydrationWarning>
+      <body className="has-action-bar bg-white text-ink antialiased transition-colors duration-200 dark:bg-[#0b1021] dark:text-slate-100">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <LocalBusinessJsonLd />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="outline-none">

@@ -8,6 +8,7 @@ import { buildAbsoluteUrl, company, quoteLink, whatsappLink } from "@/lib/site-c
 import { ButtonLink, Container, WhatsAppIcon } from "@/components/ui"
 import { ProductCard } from "@/components/product-card"
 import { QuoteCta } from "@/components/quote-cta"
+import { Reveal } from "@/components/motion"
 
 export const dynamicParams = false
 
@@ -54,22 +55,22 @@ export default async function ProductPage({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <nav aria-label="Breadcrumb" className="border-b border-line bg-white">
+      <nav aria-label="Breadcrumb" className="border-b border-line bg-white dark:border-white/10 dark:bg-[#0b1021]">
         <Container>
-          <ol className="flex flex-wrap items-center gap-1 py-3 text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-1 py-3 text-xs text-muted dark:text-slate-400 sm:text-sm">
             <li className="flex items-center gap-1">
-              <Link href="/" className="hover:text-brand hover:underline">
+              <Link href="/" className="hover:text-brand hover:underline dark:hover:text-emerald-300">
                 Home
               </Link>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </li>
             <li className="flex items-center gap-1">
-              <Link href="/products" className="hover:text-brand hover:underline">
+              <Link href="/products" className="hover:text-brand hover:underline dark:hover:text-emerald-300">
                 Products
               </Link>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </li>
-            <li aria-current="page" className="font-medium text-ink">
+            <li aria-current="page" className="font-medium text-ink dark:text-slate-200">
               {product.shortName}
             </li>
           </ol>
@@ -77,9 +78,9 @@ export default async function ProductPage({ params }: { params: Params }) {
       </nav>
 
       {/* Top: image, name, summary, actions */}
-      <section aria-labelledby="product-title" className="bg-mint">
-        <Container className="grid items-center gap-8 py-8 sm:py-12 md:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-white">
+      <section aria-labelledby="product-title" className="border-b border-line bg-gradient-to-br from-slate-50 via-white to-[#eef8f4] dark:border-white/10 dark:from-[#0e1429] dark:via-[#0b1021] dark:to-[#0d1c24]">
+        <Container className="grid items-center gap-9 py-10 sm:py-12 md:grid-cols-2">
+          <div className="animate-fade-in relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-white shadow-sm dark:border-white/10 dark:bg-[#131933]">
             <Image
               src={product.image}
               alt={product.imageAlt}
@@ -89,16 +90,18 @@ export default async function ProductPage({ params }: { params: Params }) {
               className="object-cover"
             />
           </div>
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-brand">{categoryLabels[product.category]}</p>
-            <h1 id="product-title" className="mt-1 text-3xl font-bold sm:text-4xl">
+          <div className="animate-fade-up">
+            <span className="inline-flex rounded-full bg-mint px-3 py-1 text-xs font-semibold text-brand dark:bg-emerald-500/15 dark:text-emerald-300">
+              {categoryLabels[product.category]}
+            </span>
+            <h1 id="product-title" className="mt-3 text-2xl font-bold dark:text-white sm:text-3xl">
               {product.name}
             </h1>
-            <p className="mt-3 text-lg">{product.summary}</p>
-            <p className="mt-2 font-medium text-navy">Price on request</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-2.5 text-base text-ink dark:text-slate-200">{product.summary}</p>
+            <p className="mt-2 text-sm font-semibold text-navy dark:text-emerald-300">Price on request</p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={quoteLink(product.slug)}>
-                <FileText className="h-5 w-5" aria-hidden="true" />
+                <FileText className="h-4 w-4" aria-hidden="true" />
                 Get Quote
               </ButtonLink>
               <ButtonLink href={whatsappLink(product.name)} variant="whatsapp">
@@ -111,44 +114,48 @@ export default async function ProductPage({ params }: { params: Params }) {
       </section>
 
       {/* What is it + features */}
-      <section aria-labelledby="what-title" className="bg-white py-10 sm:py-14">
+      <section aria-labelledby="what-title" className="bg-white py-12 dark:bg-[#0b1021] sm:py-14">
         <Container className="grid gap-10 md:grid-cols-2">
-          <div>
-            <h2 id="what-title" className="text-2xl font-bold">
+          <Reveal>
+            <h2 id="what-title" className="text-xl font-bold text-navy dark:text-white sm:text-2xl">
               What is it?
             </h2>
-            <p className="mt-3">{product.whatIsIt}</p>
-          </div>
-          <div>
-            <h2 className="text-2xl font-bold">Key features</h2>
-            <ul className="mt-3 space-y-2.5">
+            <p className="mt-3 text-sm leading-relaxed text-ink dark:text-slate-300 sm:text-base">{product.whatIsIt}</p>
+          </Reveal>
+          <Reveal delay={70}>
+            <h2 className="text-xl font-bold text-navy dark:text-white sm:text-2xl">Key features</h2>
+            <ul className="mt-3 space-y-2 text-sm sm:text-base">
               {product.features.slice(0, 6).map((f) => (
                 <li key={f} className="flex gap-2.5">
-                  <Check className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-brand dark:text-emerald-400" aria-hidden="true" />
                   <span>{f}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* Specifications */}
-      <section aria-labelledby="spec-title" className="bg-mint py-10 sm:py-14">
+      <section aria-labelledby="spec-title" className="bg-slate-50 py-12 dark:bg-[#10162b] sm:py-14">
         <Container>
-          <h2 id="spec-title" className="text-2xl font-bold">
-            Specifications
-          </h2>
-          <p className="mt-2 text-muted">Final values depend on your project. Airflow is shown in m³/h with CFM in brackets.</p>
+          <Reveal>
+            <h2 id="spec-title" className="text-xl font-bold text-navy dark:text-white sm:text-2xl">
+              Specifications
+            </h2>
+            <p className="mt-1.5 text-sm text-muted dark:text-slate-300">
+              Final values depend on your project. Airflow is shown in m³/h with CFM in brackets.
+            </p>
+          </Reveal>
           <div
-            className="mt-5 overflow-x-auto rounded-xl border border-line bg-white"
+            className="mt-5 overflow-x-auto rounded-2xl border border-line bg-white shadow-xs dark:border-white/10 dark:bg-[#131933]"
             role="region"
             aria-labelledby="spec-title"
             tabIndex={0}
           >
-            <table className="w-full min-w-[300px] text-left">
+            <table className="w-full min-w-[300px] text-left text-sm">
               <caption className="sr-only">{product.name} specifications</caption>
-              <thead className="bg-navy text-white">
+              <thead className="bg-navy text-white dark:bg-[#1a2248]">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">
                     Item
@@ -160,11 +167,11 @@ export default async function ProductPage({ params }: { params: Params }) {
               </thead>
               <tbody>
                 {product.specs.map((s) => (
-                  <tr key={s.label} className="border-t border-line even:bg-gray-50">
-                    <th scope="row" className="w-2/5 px-4 py-3 font-medium text-ink">
+                  <tr key={s.label} className="border-t border-line even:bg-slate-50 dark:border-white/10 dark:even:bg-white/5">
+                    <th scope="row" className="w-2/5 px-4 py-3 font-semibold text-ink dark:text-slate-100">
                       {s.label}
                     </th>
-                    <td className="px-4 py-3">{specValue(s)}</td>
+                    <td className="px-4 py-3 text-muted dark:text-slate-300">{specValue(s)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -174,16 +181,19 @@ export default async function ProductPage({ params }: { params: Params }) {
       </section>
 
       {/* Uses */}
-      <section aria-labelledby="uses-title" className="bg-white py-10 sm:py-14">
+      <section aria-labelledby="uses-title" className="bg-white py-12 dark:bg-[#0b1021] sm:py-14">
         <Container>
-          <h2 id="uses-title" className="text-2xl font-bold">
+          <h2 id="uses-title" className="text-xl font-bold text-navy dark:text-white sm:text-2xl">
             Where it is used
           </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {product.uses.map((u) => (
-              <li key={u} className="flex items-center gap-2.5 rounded-lg border border-line px-4 py-3">
-                <Check className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
-                {u}
+              <li
+                key={u}
+                className="flex items-center gap-2.5 rounded-xl border border-line bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-[#131933]"
+              >
+                <Check className="h-4 w-4 shrink-0 text-brand dark:text-emerald-400" aria-hidden="true" />
+                <span>{u}</span>
               </li>
             ))}
           </ul>
@@ -194,14 +204,16 @@ export default async function ProductPage({ params }: { params: Params }) {
       </section>
 
       {/* Related */}
-      <section aria-labelledby="related-title" className="bg-mint py-10 sm:py-14">
+      <section aria-labelledby="related-title" className="bg-surface py-12 dark:bg-[#0e1924] sm:py-14">
         <Container>
-          <h2 id="related-title" className="text-2xl font-bold">
+          <h2 id="related-title" className="text-xl font-bold text-navy dark:text-white sm:text-2xl">
             Related products
           </h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 70}>
+                <ProductCard product={p} />
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -211,3 +223,4 @@ export default async function ProductPage({ params }: { params: Params }) {
     </>
   )
 }
+

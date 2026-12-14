@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation"
 import { useState } from "react"
 import { products, type ProductCategory } from "@/lib/products-data"
 import { ProductCard } from "@/components/product-card"
+import { Reveal } from "@/components/motion"
 
 type Filter = "all" | ProductCategory
 
@@ -39,11 +40,13 @@ export function ProductsBrowser({ initial = "all" }: { initial?: Filter }) {
               type="button"
               aria-pressed={active}
               onClick={() => choose(t.id)}
-              className={`min-h-12 rounded-lg border-2 px-5 font-semibold transition-colors ${
-                active ? "border-brand bg-brand text-white" : "border-line bg-white text-ink hover:border-brand hover:text-brand"
+              className={`min-h-10 rounded-xl border px-4 text-sm font-semibold transition-all duration-200 ${
+                active
+                  ? "border-brand bg-brand text-white shadow-xs"
+                  : "border-line bg-white text-ink hover:border-brand hover:text-brand dark:border-white/15 dark:bg-[#131933] dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-300"
               }`}
             >
-              {t.label} <span className={active ? "text-white/90" : "text-muted"}>({count})</span>
+              {t.label} <span className={active ? "text-white/90" : "text-muted dark:text-slate-400"}>({count})</span>
             </button>
           )
         })}
@@ -52,8 +55,10 @@ export function ProductsBrowser({ initial = "all" }: { initial?: Filter }) {
         Showing {shown.length} products
       </p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((p) => (
-          <ProductCard key={p.slug} product={p} headingLevel="h2" />
+        {shown.map((p, idx) => (
+          <Reveal key={p.slug} delay={(idx % 3) * 60}>
+            <ProductCard product={p} headingLevel="h2" />
+          </Reveal>
         ))}
       </div>
     </div>
@@ -66,3 +71,4 @@ export function ProductsBrowserFromUrl() {
   const initial = parseFilter(params.get("type"))
   return <ProductsBrowser key={initial} initial={initial} />
 }
+

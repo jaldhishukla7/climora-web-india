@@ -151,8 +151,8 @@ export default function HomePage() {
                 className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-surface dark:bg-[#0e1429]"
               >
                 <Image
-                  src="/images/products/biogas-dryer-heatless.webp"
-                  alt="Biogas desiccant dryer system"
+                  src="/images/home-biogas-2.jpg"
+                  alt="Biogas refrigerated dehumidifier and CBG gas drying skid"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -168,8 +168,8 @@ export default function HomePage() {
                 className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-surface dark:bg-[#0e1429]"
               >
                 <Image
-                  src="/images/clinox/clinox-benches.webp"
-                  alt="ClinoX metal outdoor benches"
+                  src="/images/home-clinox.jpg"
+                  alt="ClinoX stainless steel benches, planters, bollards and pergola"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"

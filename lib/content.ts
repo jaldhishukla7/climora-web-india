@@ -78,19 +78,19 @@ export const productGroups = [
   {
     title: "HVAC & Air Systems",
     text: "AHUs, air washers, fresh air units, scrubbers, clean rooms and more.",
-    image: "/images/products/ahu.webp",
+    image: "/images/products/evaporative.webp",
     href: "/products?type=hvac",
   },
   {
     title: "Biogas Dryers",
     text: "Dehumidifiers and dryers for biogas engines and CBG plants.",
-    image: "/images/products/biogas-dryer-heatless.webp",
+    image: "/images/home-biogas.jpg",
     href: "/products?type=biogas",
   },
   {
     title: "ClinoX Urban Furniture",
     text: "Benches, bins, bollards, shelters and more in metal.",
-    image: "/images/clinox/clinox-benches.webp",
+    image: "/images/clinox/clinox-urban-furniture.webp",
     href: "/products/clinox",
   },
 ]
